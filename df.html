@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hospital Patient Counter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            max-width: 600px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+        }
+        input, button {
+            padding: 10px;
+            margin: 5px 0;
+            width: 100%;
+        }
+        #patientList {
+            margin-top: 20px;
+        }
+        .patient {
+            background: #e0f7fa;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+        #total {
+            font-weight: bold;
+            font-size: 18px;
+            margin-top: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Hospital Patient Management</h2>
+    <form id="patientForm">
+        <input type="text" id="name" placeholder="Patient Name" required>
+        <input type="number" id="age" placeholder="Age" required>
+        <input type="text" id="disease" placeholder="Disease" required>
+        <button type="submit">Add Patient</button>
+    </form>
+
+    <div id="patientList"></div>
+    <div id="total">Total Patients: 0</div>
+</div>
+
+<script>
+    let totalPatients = 0;
+
+    document.getElementById("patientForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const name = document.getElementById("name").value;
+        const age = document.getElementById("age").value;
+        const disease = document.getElementById("disease").value;
+
+        const patientDiv = document.createElement("div");
+        patientDiv.classList.add("patient");
+        patientDiv.innerHTML = `
+            <p><strong>Name:</strong> ${name}</p>
+            <p><strong>Age:</strong> ${age}</p>
+            <p><strong>Disease:</strong> ${disease}</p>
+        `;
+
+        document.getElementById("patientList").appendChild(patientDiv);
+
+        totalPatients++;
+        document.getElementById("total").textContent = "Total Patients: " + totalPatients;
+
+        // Reset form
+        document.getElementById("patientForm").reset();
+    });
+</script>
+
+</body>
+</html>
